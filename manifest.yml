@@ -1,0 +1,45 @@
+lzc-sdk-version: "0.1"
+name: Frames
+package: xyz.mxue.frames
+version: 0.0.1
+description: Frames 提供了一个功能丰富的现代化解决方案，可以从几乎任何地方组织和流式传输您的个人媒体收藏。使用最新的 Web
+  技术构建，Frames 提供了惊人的用户体验和无与伦比的灵活性。
+homepage: https://github.com/Eleven-am/frames
+author: Eleven-am
+application:
+  subdomain: frames
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://frames.xyz.mxue.frames.lzcapp:3000/
+services:
+  frames:
+    image: registry.lazycat.cloud/mxuexxmy/elevenam/frames:8472fae8e0a9442e
+    environment:
+      - DATABASE_URL=postgres://frames:frames_password@postgres:5432/frames
+      - DIRECT_DATABASE_URL=postgres://frames:frames_password@postgres:5432/frames
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_TTL=86400
+      - REDIS_DB=0
+      - JWT_SECRET=lazycatclouldcloudlazycat
+    depends_on:
+      - postgres
+      - redis
+    binds:
+      - /lzcapp/var/media:/media
+  postgres:
+    image: registry.lazycat.cloud/mxuexxmy/pgvector/pgvector:a3db871d6ade5312
+    environment:
+      - POSTGRES_USER=frames
+      - POSTGRES_PASSWORD=frames_password
+      - POSTGRES_DB=frames
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data
+  redis:
+    image: registry.lazycat.cloud/mxuexxmy/library/redis:519f0189dfdee3bc
+    binds:
+      - /lzcapp/var/data:/data

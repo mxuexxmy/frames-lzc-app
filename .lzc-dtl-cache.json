@@ -1,0 +1,46 @@
+{
+  "name": "Frames",
+  "package": "xyz.mxue.frames",
+  "description": "Frames 提供了一个功能丰富的现代化解决方案，可以从几乎任何地方组织和流式传输您的个人媒体收藏。使用最新的 Web 技术构建，Frames 提供了惊人的用户体验和无与伦比的灵活性。",
+  "homepage": "https://github.com/Eleven-am/frames",
+  "author": "Eleven-am",
+  "app_features": [],
+  "subdomain": "frames",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "frames_3000_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_elevenam_frames_latest": {
+    "originalImage": "elevenam/frames:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/elevenam/frames:8472fae8e0a9442e",
+    "timestamp": "2025-04-05T01:17:46.359Z"
+  },
+  "frames_volume_/media_action": "emptyDir",
+  "frames_volume_/media_location": "app_data",
+  "image_pgvector_pgvector_pg14": {
+    "originalImage": "pgvector/pgvector:pg14",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/pgvector/pgvector:a3db871d6ade5312",
+    "timestamp": "2025-04-05T01:18:49.504Z"
+  },
+  "postgres_volume_postgres_data_/var/lib/postgresql/data_action": "emptyDir",
+  "postgres_volume_/var/lib/postgresql/data_location": "app_data",
+  "image_redis_alpine": {
+    "originalImage": "redis:alpine",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/redis:519f0189dfdee3bc",
+    "timestamp": "2025-04-05T01:19:36.792Z"
+  },
+  "redis_volume_redis_data_/data_action": "emptyDir",
+  "redis_volume_/data_location": "app_data"
+}
